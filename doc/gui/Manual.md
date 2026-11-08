@@ -268,6 +268,7 @@ These open a two-part window: the list on the left, the selected item's settings
 - **Add...** opens the picker of installed types (for example Generic SCPI Instrument); choose one and click **Add**.
 - **Remove** (or Del) deletes the selected item after confirming.
 - **▲ ▼** change the order.
+- In **Settings > Results**, each result listener has a check box. Untick it (or select it and press Space) to switch the listener off without removing it; runs then skip it, its name is greyed out, and its settings are kept for when you tick it again. The Results Viewer can still read runs already saved in a disabled store.
 - Edit settings on the right exactly as in the Settings pane.
 - **Close** saves everything.
 

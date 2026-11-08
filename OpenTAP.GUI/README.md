@@ -89,6 +89,9 @@ Failed steps are highlighted, values outside their limits are marked red when Ch
   a SQLite result store from the "SQLite and PostgreSQL" package; the last 5 files are listed). The choice is
   remembered (GUI Settings). Errors a store logs while reading (such as a failed PostgreSQL login) are shown in
   the status bar, since result stores report them in the log rather than throwing.
+- **Results settings** (Settings → Results, or Result Settings... in the results viewer) shows a check box next to
+  each result listener to enable or disable it (OpenTAP's `IEnabledResource.IsEnabled`, saved in Results.xml).
+  OpenTAP leaves disabled listeners out of runs, both `tap run` and runs started from the GUI.
 - The package manager highlights installed packages that have a newer release (not pre-release) available for
   this OS and architecture, like the "update available" note of `tap package list`, and shows the count above the
   list. The check runs in the background after the list loads (one query per installed package).

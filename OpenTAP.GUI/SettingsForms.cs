@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -48,13 +49,15 @@ namespace OpenTap.Gui
     /// <summary>
     /// Edits a settings list such as DUTs, Instruments or Connections: list on the left, properties on the right.
     /// Port of the TUI's ResourceSettingsWindow / ConnectionSettingsWindow.
+    /// Items that can be switched off (result listeners: IEnabledResource) get a check box.
     /// </summary>
     class ListSettingsForm : Form
     {
         readonly IList list;
-        readonly ListBox listBox;
+        readonly ListView listBox;
         readonly AnnotationPropertyGrid details;
         readonly string title;
+        bool refreshing;
 
         public ListSettingsForm(string title, IList list)
         {
@@ -68,8 +71,21 @@ namespace OpenTap.Gui
             ShowInTaskbar = false;
             ShowIcon = false;
 
-            listBox = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false };
-            listBox.SelectedIndexChanged += (s, e) => details.LoadProperties(listBox.SelectedIndex >= 0 ? list[listBox.SelectedIndex] : null);
+            var elementType = CollectionEditorForm.GetEnumerableElementType(list.GetType());
+            var canEnable = list is ResultSettings || typeof(IEnabledResource).IsAssignableFrom(elementType);
+            listBox = new ListView
+            {
+                Dock = DockStyle.Fill, View = View.Details, HeaderStyle = ColumnHeaderStyle.None, FullRowSelect = true,
+                MultiSelect = false, HideSelection = false, CheckBoxes = canEnable
+            };
+            listBox.Columns.Add("Name");
+            listBox.ClientSizeChanged += (s, e) => listBox.Columns[0].Width = Math.Max(50, listBox.ClientSize.Width - 4);
+            listBox.SelectedIndexChanged += (s, e) =>
+            {
+                // Selection moves in two steps (old item deselected, then new one selected); ignore the empty middle.
+                if (!refreshing && SelectedIndex >= 0) details.LoadProperties(list[SelectedIndex]);
+            };
+            listBox.ItemChecked += (s, e) => SetEnabled(e.Item.Index, e.Item.Checked);
             listBox.KeyDown += (s, e) => { if (e.KeyCode == Keys.Delete) RemoveSelected(); };
 
             var add = new Button { Text = "Add...", AutoSize = true };
@@ -87,6 +103,8 @@ namespace OpenTap.Gui
             Load += (s, e) => split.SplitterDistance = 260;
             split.Panel1.Controls.Add(listBox);
             split.Panel1.Controls.Add(listButtons);
+            if (canEnable)
+                split.Panel1.Controls.Add(new Label { Dock = DockStyle.Top, Text = "Untick to disable (not used in runs).", AutoSize = false, Height = 20, Padding = new Padding(2, 3, 0, 0) });
 
             details = new AnnotationPropertyGrid { Dock = DockStyle.Fill };
             details.PropertiesChanged += RefreshNames;
@@ -96,7 +114,7 @@ namespace OpenTap.Gui
             Controls.Add(Dialogs.CloseButtonBar(this));
 
             RefreshNames();
-            if (list.Count > 0) listBox.SelectedIndex = 0;
+            if (list.Count > 0) SelectedIndex = 0;
         }
 
         static string ItemName(object item)
@@ -110,23 +128,55 @@ namespace OpenTap.Gui
             return item?.ToString() ?? "";
         }
 
+        int SelectedIndex
+        {
+            get => listBox.SelectedIndices.Count > 0 ? listBox.SelectedIndices[0] : -1;
+            set
+            {
+                if (value < 0 || value >= listBox.Items.Count) return;
+                listBox.Items[value].Selected = true;
+                listBox.Items[value].Focused = true;
+                listBox.EnsureVisible(value);
+            }
+        }
+
         void RefreshNames()
         {
-            var selected = listBox.SelectedIndex;
+            var selected = SelectedIndex;
+            refreshing = true;
             listBox.BeginUpdate();
             for (int i = 0; i < list.Count; i++)
             {
+                if (i >= listBox.Items.Count) listBox.Items.Add("");
+                var row = listBox.Items[i];
                 var name = ItemName(list[i]);
-                if (i < listBox.Items.Count)
-                {
-                    if ((string)listBox.Items[i] != name) listBox.Items[i] = name;
-                }
-                else listBox.Items.Add(name);
+                if (row.Text != name) row.Text = name;
+                var enabled = !(list[i] is IEnabledResource e) || e.IsEnabled;
+                if (listBox.CheckBoxes && row.Checked != enabled) row.Checked = enabled;
+                row.ForeColor = enabled ? SystemColors.WindowText : SystemColors.GrayText;
             }
             while (listBox.Items.Count > list.Count)
                 listBox.Items.RemoveAt(listBox.Items.Count - 1);
             listBox.EndUpdate();
-            if (selected < listBox.Items.Count) listBox.SelectedIndex = selected;
+            refreshing = false;
+            if (selected >= 0 && selected < listBox.Items.Count && SelectedIndex != selected) SelectedIndex = selected;
+        }
+
+        void SetEnabled(int index, bool enabled)
+        {
+            if (refreshing || index < 0 || index >= list.Count) return;
+            if (list[index] is IEnabledResource item)
+            {
+                item.IsEnabled = enabled;
+                listBox.Items[index].ForeColor = enabled ? SystemColors.WindowText : SystemColors.GrayText;
+            }
+            else
+            {
+                // Not something that can be switched off: keep it ticked.
+                refreshing = true;
+                listBox.Items[index].Checked = true;
+                refreshing = false;
+            }
         }
 
         void AddNew()
@@ -138,7 +188,7 @@ namespace OpenTap.Gui
             {
                 list.Add(picker.PluginType.CreateInstance());
                 RefreshNames();
-                listBox.SelectedIndex = list.Count - 1;
+                SelectedIndex = list.Count - 1;
             }
             catch (Exception ex)
             {
@@ -149,28 +199,28 @@ namespace OpenTap.Gui
 
         void RemoveSelected()
         {
-            var index = listBox.SelectedIndex;
+            var index = SelectedIndex;
             if (index < 0) return;
             if (MessageBox.Show(this, $"Remove '{ItemName(list[index])}'?", "Remove", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
             list.RemoveAt(index);
             RefreshNames();
             if (list.Count > 0)
-                listBox.SelectedIndex = Math.Min(index, list.Count - 1);
+                SelectedIndex = Math.Min(index, list.Count - 1);
             else
                 details.LoadProperties(null);
         }
 
         void MoveItem(int offset)
         {
-            var index = listBox.SelectedIndex;
+            var index = SelectedIndex;
             var target = index + offset;
             if (index < 0 || target < 0 || target >= list.Count) return;
             var item = list[index];
             list.RemoveAt(index);
             list.Insert(target, item);
             RefreshNames();
-            listBox.SelectedIndex = target;
+            SelectedIndex = target;
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
