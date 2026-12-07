@@ -183,6 +183,12 @@ namespace OpenTap.Gui
             try
             {
                 var dir = Path.GetDirectoryName(typeof(MainForm).Assembly.Location) ?? "";
+                var ico = new[] { Path.Combine(dir, "GUI.ico"), Path.Combine(dir, "Packages", "GUI", "GUI.ico") }.FirstOrDefault(File.Exists);
+                if (ico != null)
+                {
+                    Icon = new Icon(ico); // has 16/24/32/48... px images, so the title bar and taskbar stay sharp
+                    return;
+                }
                 var file = new[] { Path.Combine(dir, "icon.png"), Path.Combine(dir, "Packages", "GUI", "icon.png") }.FirstOrDefault(File.Exists);
                 if (file == null) return;
                 using var source = new Bitmap(file);

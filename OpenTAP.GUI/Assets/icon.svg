@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OpenTAP GUI icon. Render at 1024px with a transparent background, then scale to Assets/icon.png (512) and GUI.ico (16-256). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- black tile -->
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232326"/><stop offset="0.5" stop-color="#121214"/><stop offset="1" stop-color="#060607"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a5a60"/><stop offset="0.5" stop-color="#26262a"/><stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <pattern id="brush" width="6" height="1024" patternUnits="userSpaceOnUse">
+      <rect width="1" height="1024" fill="#ffffff" opacity="0.025"/>
+    </pattern>
+    <!-- polished brass -->
+    <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0b0"/><stop offset="0.18" stop-color="#f2c75a"/><stop offset="0.45" stop-color="#b5801f"/>
+      <stop offset="0.62" stop-color="#e9bb4e"/><stop offset="0.85" stop-color="#8a5c12"/><stop offset="1" stop-color="#5c3b08"/>
+    </linearGradient>
+    <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6b4509"/><stop offset="0.25" stop-color="#d9a73d"/><stop offset="0.42" stop-color="#fff0b0"/>
+      <stop offset="0.6" stop-color="#c38c25"/><stop offset="0.85" stop-color="#8a5c12"/><stop offset="1" stop-color="#5c3b08"/>
+    </linearGradient>
+    <radialGradient id="goldR" cx="0.38" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#fff2bf"/><stop offset="0.35" stop-color="#e3b14a"/><stop offset="0.75" stop-color="#9a6a17"/><stop offset="1" stop-color="#5a3a08"/>
+    </radialGradient>
+    <!-- black handle -->
+    <linearGradient id="handle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000"/><stop offset="0.3" stop-color="#2c2c30"/><stop offset="0.42" stop-color="#5d5d64"/>
+      <stop offset="0.55" stop-color="#1a1a1d"/><stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <!-- beer -->
+    <linearGradient id="beer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd25a"/><stop offset="0.5" stop-color="#e9a21c"/><stop offset="1" stop-color="#a8600a"/>
+    </linearGradient>
+    <linearGradient id="stream" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c47d10"/><stop offset="0.4" stop-color="#ffd768"/><stop offset="1" stop-color="#c47d10"/>
+    </linearGradient>
+    <linearGradient id="foam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf3"/><stop offset="1" stop-color="#ead9b0"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="0.12" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.85" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.08"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.65"/>
+    </filter>
+    <filter id="tileShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <clipPath id="body"><rect x="352" y="552" width="456" height="282" rx="14"/></clipPath>
+  </defs>
+
+  <!-- tile -->
+  <g filter="url(#tileShadow)">
+    <rect x="64" y="56" width="896" height="896" rx="196" fill="url(#rim)"/>
+    <rect x="72" y="64" width="880" height="880" rx="190" fill="url(#tile)"/>
+    <rect x="72" y="64" width="880" height="880" rx="190" fill="url(#brush)"/>
+  </g>
+
+  <!-- the application window, a brass frame filled like a glass -->
+  <g filter="url(#shadow)">
+    <rect x="326" y="470" width="508" height="390" rx="40" fill="url(#goldV)"/>
+    <rect x="334" y="478" width="492" height="374" rx="34" fill="none" stroke="#fff3c4" stroke-opacity="0.35" stroke-width="3"/>
+    <!-- title bar buttons -->
+    <circle cx="380" cy="512" r="14" fill="#2a1a04" opacity="0.85"/>
+    <circle cx="424" cy="512" r="14" fill="#2a1a04" opacity="0.85"/>
+    <circle cx="468" cy="512" r="14" fill="#2a1a04" opacity="0.85"/>
+    <rect x="610" y="503" width="190" height="18" rx="9" fill="#2a1a04" opacity="0.35"/>
+    <!-- window body -->
+    <rect x="352" y="552" width="456" height="282" rx="14" fill="#140d04"/>
+    <g clip-path="url(#body)">
+      <rect x="352" y="640" width="456" height="200" fill="url(#beer)"/>
+      <!-- foam -->
+      <path d="M352 628 C380 612 410 622 432 606 C458 588 488 610 512 598 C540 584 566 606 592 594 C622 580 652 604 680 592
+               C708 580 736 600 760 594 C784 588 800 600 808 606 L808 660 L352 660 Z" fill="url(#foam)"/>
+      <path d="M352 660 C420 648 500 668 580 654 C660 642 740 664 808 652 L808 668 L352 668 Z" fill="#d9b56a" opacity="0.55"/>
+      <!-- bubbles -->
+      <g fill="#fff6cf" opacity="0.75">
+        <circle cx="420" cy="760" r="6"/><circle cx="436" cy="712" r="4"/><circle cx="452" cy="790" r="5"/>
+        <circle cx="690" cy="742" r="5"/><circle cx="706" cy="700" r="3.5"/><circle cx="676" cy="796" r="6"/>
+        <circle cx="742" cy="770" r="4"/><circle cx="560" cy="806" r="4"/><circle cx="604" cy="728" r="3.5"/>
+      </g>
+      <rect x="352" y="552" width="456" height="282" fill="url(#glass)"/>
+    </g>
+  </g>
+
+  <!-- beer stream from the tap into the window -->
+  <path d="M556 440 C552 520 548 560 546 612 L578 612 C576 560 572 520 570 440 Z" fill="url(#stream)"/>
+  <g fill="#ffe28a">
+    <circle cx="598" cy="560" r="5"/><circle cx="612" cy="520" r="3.5"/><circle cx="526" cy="545" r="4"/><circle cx="620" cy="590" r="3"/>
+  </g>
+
+  <!-- the tap -->
+  <g filter="url(#shadow)">
+    <!-- wall flange -->
+    <circle cx="190" cy="326" r="86" fill="url(#goldR)"/>
+    <circle cx="190" cy="326" r="62" fill="none" stroke="#5c3b08" stroke-opacity="0.55" stroke-width="6"/>
+    <!-- arm -->
+    <path d="M200 292 L520 292 C560 292 588 318 588 356 L588 362 L524 362 L524 358 C524 356 522 360 520 360 L200 360 Z" fill="url(#goldV)"/>
+    <rect x="230" y="300" width="290" height="10" rx="5" fill="#fff3c4" opacity="0.55"/>
+    <circle cx="190" cy="326" r="48" fill="url(#goldR)"/>
+    <!-- spout going down -->
+    <path d="M524 352 L588 352 L584 410 C582 428 578 440 572 446 L554 446 C548 440 544 428 542 410 Z" fill="url(#goldH)"/>
+    <rect x="530" y="404" width="66" height="16" rx="8" fill="url(#goldV)"/>
+    <!-- collar under the handle -->
+    <rect x="446" y="258" width="104" height="40" rx="10" fill="url(#goldH)"/>
+    <rect x="456" y="236" width="84" height="28" rx="8" fill="url(#goldH)"/>
+    <!-- black handle -->
+    <path d="M472 240 L448 112 C444 84 466 66 498 66 C530 66 552 84 548 112 L524 240 Z" fill="url(#handle)"/>
+    <path d="M478 228 L462 118 C460 100 470 88 486 84" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

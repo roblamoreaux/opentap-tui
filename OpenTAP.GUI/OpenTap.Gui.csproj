@@ -51,8 +51,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\doc\icon.png">
+    <!-- GUI icon: package icon and window icon (icon.png), GUI.ico for shortcuts. Drawn in Assets/icon.svg. -->
+    <Content Include="Assets\icon.png">
       <Link>Packages/GUI/icon.png</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\GUI.ico">
+      <Link>Packages/GUI/GUI.ico</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

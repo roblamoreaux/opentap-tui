@@ -27,9 +27,13 @@ A few OpenTAP words you will meet throughout:
 
 Double-click the **OpenTAP GUI** shortcut on your desktop; the main window opens in about 20 seconds while OpenTAP loads its plugins.
 
+<img src="images/gui-icon.png" width="96" alt="OpenTAP GUI icon: a gold beer tap pouring into an app window on a black tile">
+
+The GUI's icon is a gold beer tap pouring into an app window. You'll see it on the desktop and Start menu shortcuts, in the title bar and taskbar while the GUI is open, and next to the GUI package in the package manager. To give a shortcut of your own the same icon, use `C:\OpenTAP\Packages\GUI\GUI.ico`.
+
 ### What you need
 
-- Windows with OpenTAP 9.33 or later installed in `C:\OpenTAP` (the bench runs 9.35.1).
+- Windows with OpenTAP 9.33 or later installed in `C:\OpenTAP` (the bench runs 9.35.3).
 - The **GUI** package installed in that OpenTAP. To install or update it, open a terminal in `C:\OpenTAP` and run `tap package install GUI.<version>.TapPackage`.
 
 ### Starting the GUI
